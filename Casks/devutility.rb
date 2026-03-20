@@ -9,6 +9,12 @@ cask "devutility" do
 
   app "DevUtility.app"
 
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args: ["-dr", "com.apple.quarantine", "#{appdir}/DevUtility.app"],
+                   sudo: false
+  end
+
   caveats <<~EOS
     DevUtility is an unsigned, open-source application.
 
