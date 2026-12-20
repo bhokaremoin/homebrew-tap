@@ -4,8 +4,10 @@ cask "devutility" do
 
   url "https://github.com/bhokaremoin/DevUtility/releases/download/v#{version}/DevUtility-#{version}.dmg"
   name "DevUtility"
-  desc "A utility toolkit for developers on macOS"
+  desc "Utility toolkit for developers on macOS"
   homepage "https://github.com/bhokaremoin/DevUtility"
+
+  depends_on :macos
 
   app "DevUtility.app"
 
@@ -14,6 +16,8 @@ cask "devutility" do
                    args: ["-dr", "com.apple.quarantine", "#{appdir}/DevUtility.app"],
                    sudo: false
   end
+
+  uninstall quit: "org.reactjs.native.DevUtility"
 
   caveats <<~EOS
     DevUtility is an unsigned, open-source application.
