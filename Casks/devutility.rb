@@ -1,6 +1,6 @@
 cask "devutility" do
-  version "1.0.1"
-  sha256 "6e38a283facbf03a318d8626ea312699dacecee40e845e7cbce12d866e5fc581"
+  version "1.1.0"
+  sha256 "7f4edd984fd374fe1bb8ea9e9e45c597f2ac39d9b493f290a1bfcf0a816f6483"
 
   url "https://github.com/bhokaremoin/DevUtility/releases/download/v#{version}/DevUtility-#{version}.dmg"
   name "DevUtility"
