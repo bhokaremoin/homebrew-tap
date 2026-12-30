@@ -11,22 +11,5 @@ cask "devutility" do
 
   app "DevUtility.app"
 
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/DevUtility.app"],
-                   sudo: false
-  end
-
   uninstall quit: "org.reactjs.native.DevUtility"
-
-  caveats <<~EOS
-    DevUtility is an unsigned, open-source application.
-
-    macOS Gatekeeper may block it on first launch.
-    To open it: right-click (or Control-click) the app icon
-    in your Applications folder and select "Open", then confirm.
-
-    Alternatively, run:
-      xattr -d com.apple.quarantine /Applications/DevUtility.app
-  EOS
 end
